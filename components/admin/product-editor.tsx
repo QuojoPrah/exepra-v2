@@ -19,6 +19,9 @@ export type ProductEditorInitial = {
   description: string;
   details: string;
   careInfo: string;
+  manufacturer: string;
+  euResponsible: string;
+  safetyInfo: string;
   price: number | null;
   compareAtPrice: number | null;
   vatRate: number;
@@ -41,6 +44,9 @@ export function ProductEditor({ initial, categories, collections }: { initial: P
     description: initial.description,
     details: initial.details,
     careInfo: initial.careInfo,
+    manufacturer: initial.manufacturer,
+    euResponsible: initial.euResponsible,
+    safetyInfo: initial.safetyInfo,
     price: centsToEuroInput(initial.price),
     compareAtPrice: centsToEuroInput(initial.compareAtPrice),
     vatRate: String(initial.vatRate),
@@ -87,6 +93,9 @@ export function ProductEditor({ initial, categories, collections }: { initial: P
       description: f.description,
       details: f.details || null,
       careInfo: f.careInfo || null,
+      manufacturer: f.manufacturer || null,
+      euResponsible: f.euResponsible || null,
+      safetyInfo: f.safetyInfo || null,
       price,
       compareAtPrice: parseEuroToCents(f.compareAtPrice),
       vatRate: Number(f.vatRate) || 0,
@@ -117,6 +126,14 @@ export function ProductEditor({ initial, categories, collections }: { initial: P
             <div><label className="label" htmlFor="p-desc">Description</label><textarea id="p-desc" className="field" rows={5} value={f.description} onChange={set("description")} /></div>
             <div><label className="label" htmlFor="p-details">Specifications</label><textarea id="p-details" className="field font-mono text-xs" rows={4} value={f.details} onChange={set("details")} placeholder={"Material: 100% cotton\nFit: Regular"} /><p className="mt-1 text-xs text-muted">One per line, as “Label: value”.</p></div>
             <div><label className="label" htmlFor="p-care">Care instructions</label><textarea id="p-care" className="field" rows={2} value={f.careInfo} onChange={set("careInfo")} /></div>
+          </div>
+        </Card>
+
+        <Card title="Product safety (GPSR)">
+          <div className="grid gap-4">
+            <div><label className="label" htmlFor="p-mfr">Manufacturer</label><textarea id="p-mfr" className="field" rows={3} value={f.manufacturer} onChange={set("manufacturer")} placeholder={"Company name\nStreet 1, 12345 City, Country\ncontact@example.com"} /><p className="mt-1 text-xs text-muted">Name, postal address and email or website. Required before the product can be made active.</p></div>
+            <div><label className="label" htmlFor="p-eurp">EU responsible person</label><textarea id="p-eurp" className="field" rows={3} value={f.euResponsible} onChange={set("euResponsible")} placeholder="Only if the manufacturer is outside the EU — name, address, email" /></div>
+            <div><label className="label" htmlFor="p-safety">Safety information</label><textarea id="p-safety" className="field" rows={2} value={f.safetyInfo} onChange={set("safetyInfo")} placeholder="Warnings, age limits, safe-use notes (optional)" /></div>
           </div>
         </Card>
 

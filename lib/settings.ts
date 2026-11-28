@@ -1,13 +1,14 @@
 import "server-only";
 import { cache } from "react";
 import { db } from "@/lib/db";
+import { SMALL_BUSINESS_DEFAULT } from "@/lib/business";
 
 export const getStoreSettings = cache(async () => {
   const existing = await db.storeSettings.findUnique({ where: { id: "store" } });
   if (existing) return existing;
   try {
     // First run on an empty database: create the singleton with neutral defaults.
-    return await db.storeSettings.create({ data: { id: "store", announcements: [] } });
+    return await db.storeSettings.create({ data: { id: "store", announcements: [], smallBusiness: SMALL_BUSINESS_DEFAULT } });
   } catch (err) {
     // Several requests (or parallel prerender workers) may race to create it.
     if ((err as { code?: string }).code === "P2002") {

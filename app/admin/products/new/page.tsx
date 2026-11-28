@@ -15,7 +15,7 @@ export default async function NewProduct() {
       <ProductEditor
         categories={categories}
         collections={collections}
-        initial={{ name: "", slug: "", description: "", details: "", careInfo: "", price: null, compareAtPrice: null, vatRate: 19, categoryId: null, collectionIds: [], status: "DRAFT", isFeatured: false, isBestSeller: false, badge: "", images: [], variants: [] }}
+        initial={{ name: "", slug: "", description: "", details: "", careInfo: "", manufacturer: "", euResponsible: "", safetyInfo: "", price: null, compareAtPrice: null, vatRate: 19, categoryId: null, collectionIds: [], status: "DRAFT", isFeatured: false, isBestSeller: false, badge: "", images: [], variants: [] }}
       />
     </div>
   );

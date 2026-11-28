@@ -181,6 +181,18 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">{product.careInfo}</p>
               </details>
             )}
+            {(product.manufacturer || product.euResponsible || product.safetyInfo) && (
+              <details className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
+                  Product safety <span className="text-muted transition group-open:rotate-45">+</span>
+                </summary>
+                <dl className="mt-3 space-y-3 text-sm text-ink-soft">
+                  {product.manufacturer && (<div><dt className="font-medium text-ink">Manufacturer / Hersteller</dt><dd className="whitespace-pre-line">{product.manufacturer}</dd></div>)}
+                  {product.euResponsible && (<div><dt className="font-medium text-ink">EU responsible person / Verantwortliche Person in der EU</dt><dd className="whitespace-pre-line">{product.euResponsible}</dd></div>)}
+                  {product.safetyInfo && (<div><dt className="font-medium text-ink">Safety information / Sicherheitshinweise</dt><dd className="whitespace-pre-line">{product.safetyInfo}</dd></div>)}
+                </dl>
+              </details>
+            )}
             <details className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
                 Shipping &amp; returns <span className="text-muted transition group-open:rotate-45">+</span>

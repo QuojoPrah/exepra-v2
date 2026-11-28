@@ -23,7 +23,8 @@
     "stripe:setup": "tsx scripts/stripe-setup.ts",
     "cloudinary:setup": "tsx scripts/cloudinary-setup.ts",
     "resend:setup": "tsx scripts/resend-setup.ts",
-    "stripe:setup:live": "tsx scripts/stripe-setup.ts --live"
+    "stripe:setup:live": "tsx scripts/stripe-setup.ts --live",
+    "product:silk-sleep-set": "tsx scripts/launch-silk-sleep-set.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

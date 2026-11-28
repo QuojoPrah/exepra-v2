@@ -53,6 +53,9 @@ const productSchema = z.object({
   description: z.string().trim().min(10, "Please write a description (min. 10 characters).").max(5000),
   details: z.string().trim().max(3000).nullable(),
   careInfo: z.string().trim().max(1000).nullable(),
+  manufacturer: z.string().trim().max(600).nullable().optional().transform((v) => v || null),
+  euResponsible: z.string().trim().max(600).nullable().optional().transform((v) => v || null),
+  safetyInfo: z.string().trim().max(2000).nullable().optional().transform((v) => v || null),
   price: z.number().int().min(0, "Price is required"),
   compareAtPrice: z.number().int().min(0).nullable(),
   vatRate: z.number().int().min(0).max(30),
@@ -68,6 +71,9 @@ const productSchema = z.object({
 
 export type ProductInput = z.input<typeof productSchema>;
 
+const gpsrMissingMessage =
+  "Add the manufacturer (name, postal address, email) under “Product safety” before making this product active — EU law (GPSR, Art. 19) requires it on every listing.";
+
 export async function saveProduct(input: ProductInput): Promise<ActionState & { id?: string }> {
   const session = await requireAdmin();
   const parsed = productSchema.safeParse(input);
@@ -80,6 +86,10 @@ export async function saveProduct(input: ProductInput): Promise<ActionState & { 
   if (new Set(combos).size !== combos.length) return fail("Two variants have the same colour and size.");
   const slug = slugify(p.slug || p.name);
   if (!slug) return fail("Please provide a valid URL slug.");
+  if (p.status === "ACTIVE" && !p.manufacturer) {
+    const demo = p.id ? (await db.product.findUnique({ where: { id: p.id }, select: { isDemo: true } }))?.isDemo : false;
+    if (!demo) return fail(gpsrMissingMessage);
+  }
 
   try {
     const id = await db.$transaction(async (tx) => {
@@ -89,6 +99,9 @@ export async function saveProduct(input: ProductInput): Promise<ActionState & { 
         description: p.description,
         details: p.details,
         careInfo: p.careInfo,
+        manufacturer: p.manufacturer,
+        euResponsible: p.euResponsible,
+        safetyInfo: p.safetyInfo,
         price: p.price,
         compareAtPrice: p.compareAtPrice,
         vatRate: p.vatRate,
