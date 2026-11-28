@@ -8,6 +8,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../lib/generated/prisma/client";
+import { SMALL_BUSINESS_DEFAULT } from "../lib/business";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL!, max: 1 }) });
 
@@ -218,6 +219,7 @@ async function main() {
     where: { id: "store" },
     create: {
       id: "store",
+      smallBusiness: SMALL_BUSINESS_DEFAULT,
       tagline: "Thoughtfully selected fashion and essentials for women and little ones — chosen for quality, style and everyday practicality.",
       announcements: ["Free standard shipping in Germany from 75 €", "Discover our latest new arrivals", "Secure checkout with Stripe"],
     },

@@ -15,3 +15,6 @@ export const BUSINESS = {
 } as const;
 
 export const BUSINESS_LINE = `${BUSINESS.owner}, ${BUSINESS.brand}, ${BUSINESS.street}, ${BUSINESS.postalCode} ${BUSINESS.city}, ${BUSINESS.country}`;
+
+/** EXEPRA trades under the small-business rule (Kleinunternehmer, § 19 UStG): no VAT is charged. */
+export const SMALL_BUSINESS_DEFAULT = true;
