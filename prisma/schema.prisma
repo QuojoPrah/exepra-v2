@@ -162,6 +162,10 @@ model Product {
   description    String
   details        String?       // specifications, one per line ("Material: Cotton")
   careInfo       String?
+  // EU General Product Safety Regulation (EU 2023/988, Art. 19): shown on every listing.
+  manufacturer   String?       // name, postal address, email/URL
+  euResponsible  String?       // EU responsible person — required when the manufacturer is outside the EU
+  safetyInfo     String?       // warnings / safety information, if any
   price          Int           // gross cents
   compareAtPrice Int?          // original price (cents) when on sale
   vatRate        Int           @default(19)
