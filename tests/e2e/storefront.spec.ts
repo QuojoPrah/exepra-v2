@@ -69,7 +69,7 @@ test.describe("storefront", () => {
     await expect(page).toHaveURL(/\/search\?q=lamp/);
     await expect(page.getByRole("heading", { name: /Results for “lamp”/ })).toBeVisible();
     await page.goto("/search?q=zzzznotathing");
-    await expect(page.getByText("Nothing here yet")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Nothing here yet" })).toBeVisible();
   });
 
   test("product page validates variants, adds to bag and the cart updates", async ({ page }) => {
