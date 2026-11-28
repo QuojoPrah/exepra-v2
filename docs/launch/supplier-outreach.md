@@ -8,9 +8,20 @@
 | --- | --- | --- | --- | --- |
 | **A. Faire wholesale** (brands such as SaySilk, DREAMSILK, Drowsy Sleep Co.) | Days if the brand ships from the EU; check each brand's ship-from location | Usually €100–150 per brand | The brand is the manufacturer. A non-EU brand must name an EU responsible person. | **Yes**, if it ships from the EU |
 | **B. Direct from a factory** (e.g. Sinosilk, MOQ 50, own branding; Taihu Snow; Pengfa Silk — all China) | 1–2 weeks by air, plus customs | ~50 units | **You become the importer**: your name and address must go on the product/packaging *and* in the listing, in addition to the manufacturer. You also pay import VAT and duty. | Tight: only with express air freight ordered now |
-| **C. German retailer brand** (Raumkultur, LoveSilk) — ask for reseller terms | 2–3 days | Negotiable | The brand is a German manufacturer, so it's the simplest case | Yes, if they agree |
+| **C. German silk shop** (Raumkultur, LoveSilk) — ask for reseller terms | 2–3 days | Negotiable | These are retailers, not necessarily the manufacturer: ask who manufactures the item (name, address, email) for the GPSR fields | Yes, if they agree |
 
 **Recommendation:** use **A or C for Christmas** (fast, the paperwork is the supplier's), then consider **B** in January for an own-brand EXEPRA version with better margins.
+
+## Contacts
+
+Taken from each supplier's own Impressum or contact page on 28 Nov 2026.
+
+| Supplier | Route | Email | Other | Use |
+| --- | --- | --- | --- | --- |
+| **Raumkultur** — Ursula Daffner, Shop-Raumkultur.eu, Mathias-Duschl-Str. 11 b, 82140 Olching, Germany | C | `shop@raumkultur.eu` (Impressum); `traum-in-seide@raumkultur.eu` (shop footer) | +49 8142 440241 · raumkultur.eu | German email. A specialist silk retailer; its site mentions no wholesale programme, so reseller terms are a request, not a listed offer. |
+| **Sinosilk** (China) | B | `service@snsilk.com` | sino-silk.de | English email. States MOQ 50 with custom branding and OEKO-TEX (unverified). You'd be the importer. |
+| **LoveSilk** | C | not found — the site blocks automated requests | lovesilk.de/impressum (open in a browser) | German email. |
+| **Faire brands** (SaySilk, DREAMSILK, Drowsy Sleep Co.) | A | via Faire messaging only | faire.com — free retailer account needed | English email, pasted into Faire. |
 
 ## Email — German supplier (route C)
 
