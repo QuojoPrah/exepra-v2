@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSitePathname } from "@/hooks/use-site-pathname";
 import { SignOutButton } from "@/components/account/auth-forms";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +14,7 @@ const links = [
 ];
 
 export function AccountNav({ name, isAdmin }: { name: string; isAdmin: boolean }) {
-  const pathname = usePathname();
+  const pathname = useSitePathname();
   if (["/account/login", "/account/register", "/account/forgot-password", "/account/reset-password"].includes(pathname)) return null;
   return (
     <nav aria-label="Account" className="lg:sticky lg:top-28 lg:self-start">

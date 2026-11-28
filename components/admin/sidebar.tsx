@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSitePathname } from "@/hooks/use-site-pathname";
 import { BarChart3, Boxes, FolderTree, Home, Layers, Mail, Menu, MessageSquareQuote, Package, Settings, Tag, Users, X, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import ExepraLogo from "@/components/layout/ExepraLogo";
@@ -23,7 +23,7 @@ const nav = [
 ];
 
 export function AdminSidebar({ name, email }: { name: string; email: string }) {
-  const pathname = usePathname();
+  const pathname = useSitePathname();
   // Remember which page the menu was opened on, so navigating closes it automatically.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;

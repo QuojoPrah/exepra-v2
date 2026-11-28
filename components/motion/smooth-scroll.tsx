@@ -2,7 +2,7 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useSitePathname } from "@/hooks/use-site-pathname";
 
 let lenis: Lenis | null = null;
 
@@ -12,7 +12,7 @@ let lenis: Lenis | null = null;
  * Pauses automatically while a dialog locks the page (body overflow hidden).
  */
 export function SmoothScroll() {
-  const pathname = usePathname();
+  const pathname = useSitePathname();
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

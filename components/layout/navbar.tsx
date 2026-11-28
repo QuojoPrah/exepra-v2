@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSitePathname } from "@/hooks/use-site-pathname";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -31,7 +31,7 @@ function CountBadge({ count }: { count: number }) {
 }
 
 export default function Navbar({ categories, collections }: { categories: NavItem[]; collections: NavItem[] }) {
-  const pathname = usePathname();
+  const pathname = useSitePathname();
   const overHero = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   // Each overlay remembers the path it was opened on; navigating closes it automatically.
