@@ -150,25 +150,28 @@ export const LAUNCH_CATALOGUE: readonly LaunchProduct[] = [
 
   // ─────────────── Home & Living ───────────────
   {
-    slug: "stonewashed-linen-napkins",
-    name: "Stonewashed Linen Napkins, Set of 4",
+    // Replaced the linen napkins: almost nobody searches for them, while
+    // "Kuscheldecke" is a top winter search in Germany (Google Trends DE: ~8× the
+    // napkins, doubling in Nov/Dec). See docs/launch/catalogue.md.
+    slug: "cosy-knit-throw",
+    name: "Cosy Knit Throw – Kuscheldecke",
     categorySlug: "home-living",
     collectionSlugs: ["calm-at-home"],
-    price: 3400,
+    price: 4900,
     badge: "Gift idea",
     description:
-      "Soft, relaxed linen napkins with a naturally lived-in texture — no ironing needed. Made for long dinners, festive tables and everyday breakfasts alike.",
+      "Eine weiche Kuscheldecke für lange Winterabende. A soft, generously sized throw with a gentle knitted texture — for the sofa, the reading chair or the end of the bed. Warm without weight, and the easiest gift to give.",
     details: [
-      "Material: 100 % Leinen [confirm with supplier label]",
-      "Size: 4 × approx. 45 × 45 cm [confirm]",
-      "Finish: stonewashed for softness",
+      "Material: [confirm exact fibre composition with supplier label, in German, e.g. '100 % Baumwolle' or '100 % Polyester']",
+      "Size: approx. 130 × 170 cm [confirm]",
+      "Texture: soft knit with finished edges",
     ].join("\n"),
-    careInfo: "Machine wash at 40 °C. Tumble dry low; best line-dried and left beautifully crumpled.",
-    safetyInfo: null,
-    variants: coloured("LINENNAP4", [
-      { color: "Natural", colorHex: "#d8ccb8" },
+    careInfo: "Machine wash at 30 °C on a gentle cycle. Dry flat or tumble dry low [confirm with supplier care label].",
+    safetyInfo: "Keep away from open flames and heat sources. Not for use as bedding for babies under 12 months.",
+    variants: coloured("COSYTHROW", [
+      { color: "Oat", colorHex: "#d9cbb5" },
       { color: "Sage", colorHex: "#a9b5a0" },
-      { color: "Terracotta", colorHex: "#b8674a" },
+      { color: "Mocha", colorHex: "#6f5546" },
     ]),
   },
   {
