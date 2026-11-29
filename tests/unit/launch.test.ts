@@ -41,3 +41,40 @@ describe("publishBlockers", () => {
     expect(SILK_SLEEP_SET.details).toContain("100 % Seide");
   });
 });
+
+describe("launch catalogue", () => {
+  it("has exactly two products for each category", async () => {
+    const { LAUNCH_CATALOGUE } = await import("@/lib/launch/catalogue");
+    const counts = LAUNCH_CATALOGUE.reduce<Record<string, number>>((a, p) => ({ ...a, [p.categorySlug]: (a[p.categorySlug] ?? 0) + 1 }), {});
+    expect(counts).toEqual({ women: 2, kids: 2, accessories: 2, "home-living": 2 });
+  });
+
+  it("uses unique slugs and SKUs, and unique colour/size combinations per product", async () => {
+    const { LAUNCH_CATALOGUE } = await import("@/lib/launch/catalogue");
+    const slugs = LAUNCH_CATALOGUE.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    const skus = LAUNCH_CATALOGUE.flatMap((p) => p.variants.map((v) => v.sku));
+    expect(new Set(skus).size).toBe(skus.length);
+    for (const p of LAUNCH_CATALOGUE) {
+      const combos = p.variants.map((v) => `${v.color ?? ""}|${v.size ?? ""}`);
+      expect(new Set(combos).size, p.slug).toBe(combos.length);
+    }
+  });
+
+  it("is never publishable straight from the catalogue", async () => {
+    const { LAUNCH_CATALOGUE } = await import("@/lib/launch/catalogue");
+    for (const p of LAUNCH_CATALOGUE) {
+      const b = publishBlockers({ manufacturer: null, description: p.description, details: p.details, careInfo: p.careInfo, safetyInfo: p.safetyInfo, images: [{ url: "/images/placeholder.svg" }], variants: [{ stock: 0, isActive: true }] });
+      expect(b.some((x) => x.includes("[confirm")), `${p.slug} should have at least one claim to confirm`).toBe(true);
+    }
+  });
+
+  it("keeps prices plausible and in whole cents", async () => {
+    const { LAUNCH_CATALOGUE } = await import("@/lib/launch/catalogue");
+    for (const p of LAUNCH_CATALOGUE) {
+      expect(Number.isInteger(p.price)).toBe(true);
+      expect(p.price).toBeGreaterThanOrEqual(1000);
+      expect(p.price).toBeLessThanOrEqual(20000);
+    }
+  });
+});

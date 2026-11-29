@@ -6,29 +6,53 @@ import { cn } from "@/lib/utils";
 
 const fine = () => typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
 
-/** Gently tilts its content in 3D toward the mouse (desktop only). */
-export function Tilt({ children, className, max = 6 }: { children: React.ReactNode; className?: string; max?: number }) {
+/**
+ * Gently tilts its content in 3D toward the mouse (desktop only).
+ * `glare` adds a soft light that follows the cursor across the surface;
+ * children can float above the surface with `translateZ` (see DepthLayer).
+ */
+export function Tilt({ children, className, max = 6, glare = false }: { children: React.ReactNode; className?: string; max?: number; glare?: boolean }) {
   const reduce = useReducedMotion();
   const rx = useSpring(0, { stiffness: 200, damping: 20 });
   const ry = useSpring(0, { stiffness: 200, damping: 20 });
+  const gx = useMotionValue(50);
+  const gy = useMotionValue(50);
+  const gOpacity = useSpring(0, { stiffness: 160, damping: 22 });
+  const background = useTransform([gx, gy], ([x, y]) => `radial-gradient(circle at ${x}% ${y}%, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 55%)`);
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
-      className={cn("[transform-style:preserve-3d]", className)}
+      className={cn("relative [transform-style:preserve-3d]", className)}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       onPointerMove={(e) => {
         if (!fine()) return;
         const r = e.currentTarget.getBoundingClientRect();
-        ry.set(((e.clientX - r.left) / r.width - 0.5) * max * 2);
-        rx.set(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        ry.set((px - 0.5) * max * 2);
+        rx.set(-(py - 0.5) * max * 2);
+        gx.set(px * 100);
+        gy.set(py * 100);
+        gOpacity.set(1);
       }}
       onPointerLeave={() => {
         rx.set(0);
         ry.set(0);
+        gOpacity.set(0);
       }}
     >
       {children}
+      {glare && <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] mix-blend-soft-light" style={{ background, opacity: gOpacity }} />}
     </motion.div>
+  );
+}
+
+/** Lifts its content toward the viewer inside a <Tilt>, for a layered 3D look. */
+export function DepthLayer({ children, className, depth = 40 }: { children: React.ReactNode; className?: string; depth?: number }) {
+  return (
+    <div className={cn("[transform-style:preserve-3d]", className)} style={{ transform: `translateZ(${depth}px)` }}>
+      {children}
+    </div>
   );
 }
 
