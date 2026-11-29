@@ -32,7 +32,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
 
   return (
     <article className="group relative flex flex-col">
-      <Tilt className="rounded-[var(--radius-card)]">
+      <Tilt className="rounded-[var(--radius-card)]" glare>
       <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-cream">
         <Link href={href} tabIndex={-1} aria-hidden className="absolute inset-0">
           <Image
