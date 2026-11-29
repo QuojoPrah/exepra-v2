@@ -11,13 +11,14 @@ export const CONFIRM_MARKER = "[confirm";
 
 export const SILK_SLEEP_SET = {
   slug: "mulberry-silk-sleep-set",
-  name: "Mulberry Silk Sleep Set",
+  // Germans search "Schlafmaske" (Google Trends DE), not "Seidenschlafmaske" — lead with it.
+  name: "Silk Sleep Mask Gift Set – Schlafmaske aus Seide",
   categorySlug: "accessories",
   collectionSlugs: ["calm-at-home"],
   price: 3900, // €39.00 — Germany retail for mask + scrunchie sets is roughly €20–40
   badge: "Gift idea",
   description:
-    "A contoured silk eye mask and two skinny scrunchies, packed in a gift box. Pure mulberry silk feels cool and smooth against skin and hair, blocks out light without pressing on your eyes, and is gentle on hair overnight. An easy, considered gift — or a small luxury for yourself.",
+    "Schlafmaske aus Seide mit 2 Scrunchies – im Geschenkkarton. A contoured silk eye mask and two skinny scrunchies, packed in a gift box. Pure mulberry silk feels cool and smooth against skin and hair, blocks out light without pressing on your eyes, and is gentle on hair overnight. An easy, considered gift — or a small luxury for yourself.",
   details: [
     "Material: 100 % Seide (Maulbeerseide) — 100% mulberry silk; filling and elastic [confirm fibre composition of filling/elastic with supplier label]",
     "Silk weight: 22 momme [confirm with supplier]",
