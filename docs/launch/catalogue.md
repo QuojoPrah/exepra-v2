@@ -14,8 +14,9 @@ These figures are relative search interest over the last 12 months, all on one s
 | Organic Rib Pyjama Set | Kinder Schlafanzug | 29, ~63 right now | −10% | 1.8× | Large and peaking now, slowly shrinking |
 | Rib-Knit Lounge Set | Loungewear Damen | 7 | **+39%** | 1.9× | Small, growing fast |
 | Organic Muslin Blanket Set | Mulltücher | 9 | −2% | 0.9× | Steady baby staple, no Christmas lift |
-| Waffle Hand Towels | Waffelpique | 8 | −7% | 1.1× | Steady, flat. Could be swapped for cushion covers ("Kissenbezug": ~142, +15%). |
+| ~~Waffle Hand Towels~~ *(removed)* | Waffelpique | 8 | −7% | 1.1× | Steady but small and flat, so replaced |
 | Cashmere-Blend Rib Scarf | Kaschmirschal | 3 | +14% | **3.3×** | Christmas-only spike |
+| Linen Cushion Cover *(new)* | Kissenbezug | **142**, ~208 right now | +15% | 1.2× | Biggest home-textile demand checked, and growing |
 | ~~Stonewashed Linen Napkins~~ *(removed)* | Leinenservietten | ~0 | — | — | Almost no search demand, so replaced |
 
 **Recommended first order for Christmas:** Silk Sleep Mask Gift Set, Organic Rib Pyjama Set, Cosy Knit Throw, and the Cashmere-Blend Scarf (seasonal: order shallow).
@@ -46,7 +47,7 @@ Honest limits: the evidence is trend and retail signals (gift guides, German ret
 | **Accessories** | Silk Sleep Mask Gift Set – Schlafmaske aus Seide (Champagne, Patina Blue) | €39 | See [silk-sleep-set.md](./silk-sleep-set.md). | Silk weight and OEKO-TEX only if confirmed. |
 | **Accessories** | Mini Crossbody Bag (Espresso, Cream, Black) | €49 | Crossbody bags are top of 2026 "trending bags" lists. They match the category's "bags" promise. | Never call PU "Leder" or "vegan leather" on its own; state the material. |
 | **Home & Living** | Cosy Knit Throw – Kuscheldecke (Oat, Sage, Mocha) | €49 | "Kuscheldecke" is a top winter search in Germany (Google Trends: about 8× the napkins it replaced, doubling in Nov/Dec, near its peak now). It's a classic gift and fits "Calm at Home". | Fibre composition and care must match the label. No "cashmere-feel" style claims about the material. |
-| **Home & Living** | Waffle Hand Towels, set of 2 (Natural, White) | €39 | Linen and cotton waffle towels sell at ≈ €33 each elsewhere (LinenMe), so a set of two at €39 is good value. | Composition must match the label. |
+| **Home & Living** | Linen Cushion Cover – Kissenbezug (40×40 / 50×50 cm; Natural, Sage, Terracotta) | €29 | "Kissenbezug" is one of the biggest home-textile searches in Germany and growing (Google Trends: about 17× the waffle towels it replaced, +15% year on year). Easy to mix and match, so customers buy several. | "100 % Leinen" only as confirmed. Say clearly that the insert is not included. |
 
 Margins: aim for wholesale at or below about 45% of the price, which leaves about €10–40 per unit after Stripe fees. Get real quotes before ordering. The inquiry emails in [supplier-outreach.md](./supplier-outreach.md) work for every product: change the product name and quantities.
 

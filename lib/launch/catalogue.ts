@@ -175,24 +175,30 @@ export const LAUNCH_CATALOGUE: readonly LaunchProduct[] = [
     ]),
   },
   {
-    slug: "waffle-hand-towels",
-    name: "Waffle Hand Towels, Set of 2",
+    // Replaced the waffle towels: "Kissenbezug" is one of the biggest home-textile
+    // searches in Germany and growing (Google Trends DE: ~17× "Waffelpique",
+    // +15% year on year). See docs/launch/catalogue.md.
+    slug: "linen-cushion-cover",
+    name: "Linen Cushion Cover – Kissenbezug",
     categorySlug: "home-living",
     collectionSlugs: ["calm-at-home"],
-    price: 3900,
-    badge: null,
+    price: 2900,
+    badge: "New",
     description:
-      "Light, quick-drying waffle-weave hand towels with a crisp, honeycomb texture that softens beautifully over time. Hang them in the bathroom or kitchen for an instantly calmer, spa-like feel.",
+      "Kissenbezug aus Leinen mit verdecktem Reißverschluss. A relaxed, stonewashed linen cushion cover with a soft, lived-in texture. It brings instant calm to a sofa, bed or reading corner, and layers beautifully in mixed tones. Cushion insert not included.",
     details: [
-      "Material: [confirm with supplier label, e.g. 'xx % Leinen, xx % Baumwolle']",
-      "Size: 2 × approx. 50 × 70 cm [confirm]",
-      "Weave: waffle, with hanging loop",
+      "Material: 100 % Leinen [confirm with supplier label]",
+      "Closure: hidden zip [confirm]",
+      "Insert: not included",
     ].join("\n"),
-    careInfo: "Machine wash at 60 °C. Tumble dry low. Do not use fabric softener.",
+    careInfo: "Machine wash at 40 °C, inside out with the zip closed. Tumble dry low or line dry. Iron while damp if you like a crisper look.",
     safetyInfo: null,
-    variants: coloured("WAFFLETWL2", [
-      { color: "Natural", colorHex: "#d8ccb8" },
-      { color: "White", colorHex: "#f6f3ee" },
-    ]),
+    variants: (["40 × 40 cm", "50 × 50 cm"] as const).flatMap((size, si) =>
+      [
+        { color: "Natural", colorHex: "#d8ccb8" },
+        { color: "Sage", colorHex: "#a9b5a0" },
+        { color: "Terracotta", colorHex: "#b8674a" },
+      ].map((c) => ({ sku: `LINENCUSH-${c.color.toUpperCase()}-${si ? "50" : "40"}`, size, ...c })),
+    ),
   },
 ];
