@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Stars } from "@/components/ui/stars";
 import { Reveal, RevealText } from "@/components/motion/reveal";
@@ -240,12 +241,78 @@ function ReviewRing({ reviews }: { reviews: TestimonialReview[] }) {
 }
 
 /**
+ * Shown until the first genuine review is approved and featured. The cards behind
+ * the message are deliberately blank (outline stars, no names or text), so nothing
+ * here can be mistaken for a customer review.
+ */
+function FirstReviewsPanel() {
+  const reduce = useReducedMotion();
+  const float = (delay: number, amp: number) =>
+    reduce ? undefined : { y: [0, -amp, 0], transition: { duration: 6, repeat: Infinity, ease: "easeInOut" as const, delay } };
+  const blank = (
+    <div className="flex h-full flex-col rounded-[1.5rem] border border-line bg-white/80 p-7" aria-hidden>
+      <div className="flex gap-1 text-bronze/40">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Star key={i} className="h-4 w-4" strokeWidth={1.5} />
+        ))}
+      </div>
+      <div className="mt-6 h-3 w-2/3 rounded-full bg-sand/70" />
+      <div className="mt-4 h-2.5 w-full rounded-full bg-sand/50" />
+      <div className="mt-2.5 h-2.5 w-11/12 rounded-full bg-sand/50" />
+      <div className="mt-2.5 h-2.5 w-4/5 rounded-full bg-sand/50" />
+      <div className="mt-auto flex items-center gap-3 border-t border-line pt-5">
+        <div className="h-10 w-10 rounded-full bg-sand/60" />
+        <div className="h-2.5 w-24 rounded-full bg-sand/60" />
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="relative mx-auto h-[440px] max-w-4xl [perspective:1600px] sm:h-[420px]">
+      {/* Blank cards behind, angled away like the 3D ring */}
+      <motion.div
+        className="absolute left-1/2 top-8 hidden h-[340px] w-[300px] sm:block"
+        style={{ x: "-112%", z: -140, rotateY: 45, transformPerspective: 1100, opacity: 0.6, filter: "blur(1px)" }}
+        animate={float(0.6, 8)}
+      >
+        {blank}
+      </motion.div>
+      <motion.div
+        className="absolute left-1/2 top-8 hidden h-[340px] w-[300px] sm:block"
+        style={{ x: "12%", z: -140, rotateY: -45, transformPerspective: 1100, opacity: 0.6, filter: "blur(1px)" }}
+        animate={float(1.2, 8)}
+      >
+        {blank}
+      </motion.div>
+
+      {/* Message card in front */}
+      <motion.div className="absolute left-1/2 top-0 w-[min(100%,380px)] -translate-x-1/2" animate={float(0, 10)}>
+        <Tilt max={6} className="rounded-[1.5rem]">
+          <div className="flex min-h-[380px] flex-col items-center justify-center rounded-[1.5rem] border border-line bg-white p-8 text-center shadow-[0_40px_80px_-40px_rgb(31_29_27/0.45)]">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-bronze-tint">
+              <Quote className="h-6 w-6 text-bronze-deep" aria-hidden />
+            </span>
+            <p className="mt-6 font-display text-2xl font-semibold leading-snug">Be among the first to share your thoughts</p>
+            <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
+              Reviews on EXEPRA come only from verified customers. Once our first customers share their experience, you&apos;ll find their words right here.
+            </p>
+            <Link href="/shop" className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition hover:bg-ink-soft">
+              Discover the edit <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </Tilt>
+      </motion.div>
+    </div>
+  );
+}
+
+/**
  * Customer reviews, shown as a 3D carousel. Only genuine reviews are used:
  * approved, featured reviews from verified purchasers (Admin → Reviews).
- * Renders nothing until at least one exists.
+ * Until the first one exists, an honest "first reviews" panel is shown.
  */
 export default function Testimonials({ reviews }: { reviews: TestimonialReview[] }) {
-  if (!reviews.length) return null;
+  const empty = reviews.length === 0;
   const ring = reviews.length >= RING_MIN;
   return (
     <section className="overflow-hidden bg-gradient-to-b from-ivory via-cream to-ivory py-20 sm:py-28" aria-labelledby="testimonials-heading">
@@ -256,11 +323,15 @@ export default function Testimonials({ reviews }: { reviews: TestimonialReview[]
           </Reveal>
           <RevealText id="testimonials-heading" text="In their words" className="text-3xl font-semibold sm:text-5xl" />
           <Reveal delay={0.25} y={14}>
-            <p className="mt-4 text-muted">Honest reviews from customers who bought from EXEPRA.</p>
+            <p className="mt-4 text-muted">{empty ? "Honest reviews from verified customers — coming soon." : "Honest reviews from customers who bought from EXEPRA."}</p>
           </Reveal>
         </div>
 
-        {ring ? (
+        {empty ? (
+          <Reveal y={40}>
+            <FirstReviewsPanel />
+          </Reveal>
+        ) : ring ? (
           <ReviewRing reviews={reviews} />
         ) : (
           <div className={cn("mx-auto grid max-w-5xl gap-6", reviews.length === 1 ? "max-w-md" : reviews.length === 2 ? "sm:grid-cols-2 max-w-3xl" : "md:grid-cols-3")}>
