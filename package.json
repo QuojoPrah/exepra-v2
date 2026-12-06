@@ -43,7 +43,6 @@
     "server-only": "^0.0.1",
     "stripe": "^23.1.0",
     "tailwind-merge": "^3.6.0",
-    "three": "0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -55,7 +54,6 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "dotenv": "^18.0.10",
     "eslint": "^9",

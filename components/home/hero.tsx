@@ -7,7 +7,6 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RevealText } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/motion/interactive";
-import { SilkRibbon } from "@/components/three/silk-ribbon";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -90,8 +89,6 @@ export default function Hero({ slides }: { slides: HeroSlideData[] }) {
       {/* Readability overlays */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-black/20" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/45 via-black/10 to-transparent" aria-hidden />
-      {/* 3D: a flowing silk ribbon (WebGL, decorative, loads after the page) */}
-      <SilkRibbon className="absolute inset-0 -z-10 drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]" />
 
       <div className="container-page relative pb-24 pt-40 sm:pb-28 lg:pb-32">
         <motion.div style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}>
