@@ -5,6 +5,7 @@ import BestSellers from "@/components/home/best-sellers";
 import ExepraDifference from "@/components/home/exepra-difference";
 import FeaturedCollections from "@/components/home/featured-collections";
 import ShowcaseRing, { type RingItem } from "@/components/home/showcase-ring";
+import ExploreEdit from "@/components/home/explore-edit";
 import CustomerReviews from "@/components/home/customer-reviews";
 import { getBestSellers, getFeaturedCategories, getFeaturedCollections, getFeaturedReviews, getHeroSlides } from "@/lib/catalog";
 
@@ -53,6 +54,7 @@ export default async function HomePage() {
         ]}
       />
       <BestSellers products={bestSellers} />
+      <ExploreEdit />
       <ShowcaseRing items={ring} />
       <ExepraDifference />
       <FeaturedCollections collections={collections} />
