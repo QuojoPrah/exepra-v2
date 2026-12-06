@@ -293,7 +293,8 @@ export async function getFeaturedReviews(take = 6) {
       body: true,
       displayName: true,
       isVerifiedPurchase: true,
-      product: { select: { name: true, slug: true } },
+      createdAt: true,
+      product: { select: { name: true, slug: true, images: { orderBy: { sortOrder: "asc" }, take: 1, select: { url: true } } } },
     },
   });
 }

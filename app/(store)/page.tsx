@@ -4,9 +4,8 @@ import FeaturedCategories from "@/components/home/featured-categories";
 import BestSellers from "@/components/home/best-sellers";
 import ExepraDifference from "@/components/home/exepra-difference";
 import FeaturedCollections from "@/components/home/featured-collections";
-import ShowcaseRing, { type RingItem } from "@/components/home/showcase-ring";
 import ExploreEdit from "@/components/home/explore-edit";
-import CustomerReviews from "@/components/home/customer-reviews";
+import Testimonials from "@/components/home/testimonials";
 import { getBestSellers, getFeaturedCategories, getFeaturedCollections, getFeaturedReviews, getHeroSlides } from "@/lib/catalog";
 
 export const revalidate = 300;
@@ -32,16 +31,8 @@ export default async function HomePage() {
     getFeaturedCategories(),
     getBestSellers(8),
     getFeaturedCollections(),
-    getFeaturedReviews(6),
+    getFeaturedReviews(12),
   ]);
-
-  // 3D ring: every active collection and category, plus the evergreen edits — all real pages.
-  const ring: RingItem[] = [
-    ...collections.map((c) => ({ id: `col-${c.id}`, href: `/collections/${c.slug}`, title: c.name, kicker: "Collection", image: c.image })),
-    ...categories.map((c) => ({ id: `cat-${c.id}`, href: `/${c.slug}`, title: c.name, kicker: "Category", image: c.image })),
-    { id: "new-arrivals", href: "/new-arrivals", title: "New Arrivals", kicker: "Just in", image: "/images/instagram/insta6.jpg" },
-    { id: "sale", href: "/sale", title: "Sale", kicker: "Offers", image: "/images/sale/summer-sale.jpg" },
-  ];
 
   return (
     <>
@@ -55,10 +46,9 @@ export default async function HomePage() {
       />
       <BestSellers products={bestSellers} />
       <ExploreEdit />
-      <ShowcaseRing items={ring} />
+      <Testimonials reviews={reviews} />
       <ExepraDifference />
       <FeaturedCollections collections={collections} />
-      <CustomerReviews reviews={reviews} />
     </>
   );
 }

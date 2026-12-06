@@ -319,7 +319,7 @@ export default function ExploreEdit() {
     <section ref={sectionRef} className={styles.section} aria-labelledby="explore-edit-heading">
       <div className={styles.frame}>
         <span className={styles.badge} data-enter="badge">
-          The EXEPRA Edit
+          Explore the Edit
         </span>
         <h2 id="explore-edit-heading" className={`${styles.headline} ${interTight.className}`}>
           <span className={styles.line1} data-enter="line">
@@ -344,8 +344,8 @@ export default function ExploreEdit() {
           <path className={styles.stroke} data-draw d="M1238 400 C 1232 450, 1200 470, 1190 505 C 1182 532, 1196 548, 1176 566" />
           <path className={styles.stroke} data-draw d="M1162 552 L1176 568 L1190 552" />
           {/* "Tap to shop" arrow pointing to the button */}
-          <path className={styles.stroke} data-draw d="M600 948 C 604 934, 610 926, 622 922" />
-          <path className={styles.stroke} data-draw d="M612 914 L623 922 L612 930" />
+          <path className={styles.stroke} data-draw d="M606 950 C 612 936, 620 928, 634 924" />
+          <path className={styles.stroke} data-draw d="M624 916 L635 924 L624 932" />
         </svg>
         <span className={`${styles.note} ${styles.noteSeen} ${caveat.className}`} data-enter="note" aria-hidden>
           Watch the
